@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CSC 225 - Briano Bruno</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f5f5;
+    }
+
+    .header {
+      background: #ffffff;
+      padding: 30px 40px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: 18px;
+      color: #555;
+    }
+
+    nav {
+      background: #e7f1ff;
+      display: flex;
+      border-bottom: 1px solid #c5d5f5;
+    }
+
+    nav button {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    nav button.active {
+      background: #c5d5f5;
+      font-weight: 600;
+    }
+
+    .section {
+      display: none;
+      padding: 24px 40px;
+      background: #ffffff;
+      min-height: 250px;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      padding: 20px 0;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>CSC 225 - Briano Bruno</h1>
+    <div class="subtitle">Introduction to Web Development and the Internet</div>
+  </div>
+
+  <nav>
+    <button class="tab active" data-target="about">About The Course</button>
+    <button class="tab" data-target="syllabus">Syllabus</button>
+    <button class="tab" data-target="links">Links</button>
+    <button class="tab" data-target="labs">Labs</button>
+  </nav>
+
+  <div id="about" class="section active">
+    <p>
+      An introduction to the Internet and Web page creation and management, using
+      a markup language, a scripting language, a current editor, and a graphics
+      program. Students will prepare Web pages incorporating text, digitized
+      images, scripts, animation, sound, and video.
+    </p>
+  </div>
+
+  <div id="syllabus" class="section">
+    <p>Put your syllabus information here.</p>
+  </div>
+
+  <div id="links" class="section">
+    <ul>
+      <li><a href="#">Course website</a></li>
+      <li><a href="#">Textbook link</a></li>
+    </ul>
+  </div>
+
+  <div id="labs" class="section">
+    <p>Lab 1: …<br>Lab 2: …</p>
+  </div>
+
+  <footer>
+    All information is tentative and subject to change.
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const sections = document.querySelectorAll(".section");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        sections.forEach((s) => s.classList.remove("active"));
+
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.target).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
